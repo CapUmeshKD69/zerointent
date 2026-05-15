@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ── Permissions ──────────────────────────────────────── -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Require API 32+ for AccessibilityService.onMotionEvent() -->
+    <uses-sdk tools:overrideLibrary="androidx.security.crypto" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ZeroIntent"
+        tools:targetApi="34">
+
+        <!-- ── Main Activity ────────────────────────────────── -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.ZeroIntent">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ── Permission Setup Activity ────────────────────── -->
+        <activity
+            android:name=".ui.PermissionSetupActivity"
+            android:exported="false"
+            android:label="Permission Setup"
+            android:theme="@style/Theme.ZeroIntent" />
+
+        <!-- ── ZeroIntent Accessibility Service ─────────────── -->
+        <!--
+            CRITICAL: This service uses onMotionEvent() which requires:
+              1. minSdk >= 32 (Android 12L / API 32)
+              2. canRequestMotionEventData="true" in the config XML
+              3. User must manually enable the service in Settings
+
+            The service captures raw system-wide touch coordinates,
+            including touches inside the notification shade, to prove
+            that a human physically tapped the reply button.
+        -->
+        <service
+            android:name=".service.ZeroIntentAccessibilityService"
+            android:exported="false"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+    </application>
+
+</manifest>

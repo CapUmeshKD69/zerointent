@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ZeroIntent</string>
+    <string name="accessibility_service_description">
+        ZeroIntent captures touch coordinates when you tap notification reply buttons.
+        This data is used to generate a zero-knowledge proof that a human (not malware)
+        initiated the reply. No personal data leaves your device — only cryptographic proofs.
+    </string>
+</resources>

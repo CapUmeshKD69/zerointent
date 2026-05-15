@@ -1,0 +1,28 @@
+[package]
+name = "zerointent_registry"
+version = "0.1.0"
+edition = "2024_07"
+description = "ZeroIntent Attestation Registry — on-chain verification layer for Starknet Sepolia"
+
+# ── Runtime dependencies ──────────────────────────────────────
+[dependencies]
+starknet = ">=2.6.0"
+
+# ── Dev / test dependencies ───────────────────────────────────
+[dev-dependencies]
+snforge_std = { git = "https://github.com/foundry-rs/starknet-foundry", tag = "v0.31.0" }
+
+# ── Targets ───────────────────────────────────────────────────
+[[target.starknet-contract]]
+sierra = true
+casm = true
+
+# ── Cairo compiler options ────────────────────────────────────
+[cairo]
+sierra-replace-ids = true
+
+# ── Starknet Foundry test runner ──────────────────────────────
+[tool.snforge]
+exit_first = false
+fuzzer_runs = 256
+fuzzer_seed = 0

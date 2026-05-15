@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    accessibility_service_config.xml
+    ZeroIntent — AccessibilityService configuration
+
+    CRITICAL SETTINGS:
+    ─────────────────
+    canRequestMotionEventData="true"
+        Required for onMotionEvent() to receive raw touch coordinates.
+        Added in Android 12 (API 32). Without this, the method is never
+        called and the service cannot capture touch proof data.
+
+    accessibilityEventTypes:
+        typeViewClicked      — detect when the user taps any view
+        typeWindowStateChanged — detect notification shade open/close
+
+    canRetrieveWindowContent="true"
+        Allows the service to inspect the view hierarchy to identify
+        the notification reply button and extract its bounding box
+        (ButtonBounds for the ZK range proof).
+-->
+<accessibility-service
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeViewClicked|typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault|flagIncludeNotImportantViews|flagRequestMotionEventData"
+    android:canRetrieveWindowContent="true"
+    android:canRequestMotionEventData="true"
+    android:description="@string/accessibility_service_description"
+    android:notificationTimeout="100"
+    android:settingsActivity="com.umeshsoni.zerointent.ui.PermissionSetupActivity" />

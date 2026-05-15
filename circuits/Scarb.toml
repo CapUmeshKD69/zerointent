@@ -1,0 +1,31 @@
+[package]
+name = "zerointent_circuits"
+version = "0.1.0"
+edition = "2024_07"
+
+# ── Runtime dependencies ──────────────────────────────────────
+# (none yet — pure Cairo stdlib, no external crates needed)
+[dependencies]
+
+# ── Dev / test dependencies ───────────────────────────────────
+[dev-dependencies]
+snforge_std = { git = "https://github.com/foundry-rs/starknet-foundry", tag = "v0.31.0" }
+
+# ── Library target ────────────────────────────────────────────
+[[target.lib]]
+name = "zerointent_circuits"
+
+# ── Executable target (for proof generation via scarb execute) ─
+[[target.executable]]
+name = "zerointent_runner"
+
+# ── Cairo compiler options ────────────────────────────────────
+[cairo]
+sierra-replace-ids = true
+
+# ── Starknet Foundry test runner ──────────────────────────────
+[tool.snforge]
+exit_first = false
+fuzzer_runs = 256
+fuzzer_seed = 0
+max_n_steps = 4294967295

@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { font-family: 'Inter', system-ui, sans-serif; }
+body { @apply bg-gray-900 text-gray-100 min-h-screen; }
+
+/* Smooth card hover animation */
+.card-hover { @apply transition-all duration-200; }
+.card-hover:hover { @apply -translate-y-0.5 shadow-lg shadow-starknet/10; }

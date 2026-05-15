@@ -1,0 +1,32 @@
+# Android / Gradle
+android/**/build/
+.gradle/
+local.properties
+*.iml
+.idea/
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Node
+node_modules/
+
+# Env
+.env
+.env.*
+
+# Cairo
+# Build output for Cairo/Scarb
+target/
+
+# Frontend
+frontend/dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+*.key
